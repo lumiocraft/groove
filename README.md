@@ -1,0 +1,128 @@
+<p align="center">
+  <img src="assets/demo.gif" alt="Lumio Groove: five looks dancing to a beat, with a combo counter filling up" width="288">
+</p>
+
+<h1 align="center">Lumio Groove</h1>
+
+<p align="center">
+  A tiny desktop visualizer that dances to whatever your PC is playing.<br>
+  Music, a video, a stream, a game. Five looks, seven color themes, a combo counter, and a record mode for clean 9:16 clips.<br>
+  One small exe. No installer, no account, no network.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Download for Windows</b></a>
+  &nbsp;|&nbsp;
+  <a href="#looks-and-colors">Looks and colors</a>
+  &nbsp;|&nbsp;
+  <a href="#record-mode">Record mode</a>
+  &nbsp;|&nbsp;
+  <a href="#build-it-yourself">Build it yourself</a>
+</p>
+
+---
+
+## What it does
+
+- **Reacts to any sound.** It listens to the default output device (WASAPI loopback), so it follows whatever you hear: Spotify, a browser tab, a game, a call.
+- **Feels the beat.** A kick makes it bounce and flash. A big drop gets a bigger burst of sparks.
+- **Combo counter.** Every beat in a row adds to the streak. The bar fills with the music and flashes every 16 beats. Silence resets it.
+- **Looks good on camera.** Record mode gives you a clean portrait window you can capture as is.
+- **Light on the machine.** Software-drawn, one small window, no GPU requirement.
+
+<p align="center"><img src="assets/looks.png" alt="Aura, Bars, Halo, Void and Bean looks, and the Aura look in all seven color themes" width="760"></p>
+
+## Looks and colors
+
+| Look | What it is |
+|---|---|
+| **Aura** | a dark core with a glowing ring of spikes that follow the spectrum (default) |
+| **Bars** | mirrored neon bars, bass in the middle |
+| **Halo** | a radial spectrum ring around a pulsing center |
+| **Void** | a sharp spinning star with color-split edges that jitter on the beat |
+| **Bean** | a round little guy for when you want it cute |
+
+Colors: **Neon**, **Toxic**, **Crimson**, **Ice**, **Gold**, **Mono**, **Sakura**. Any look works with any color.
+
+## Install
+
+1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `lumio-groove.exe`.
+3. Play something. The toy appears at the bottom right of your screen.
+
+> Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+## Use
+
+| Action | What happens |
+|---|---|
+| Drag anywhere on it | moves it |
+| Double-click | a boop: a hop and a few sparks |
+| Right-click | Look, Colors, Background, Size, Record mode, Combo counter, Beat reactions, Pause, Start with Windows, Quit |
+
+If no output device can be opened it runs on a built-in demo beat, and the menu says so.
+
+Command line: `lumio-groove.exe --look void --palette crimson --record --bg green --caption "wait for the drop"`.
+
+## Record mode
+
+For short vertical videos. Turn it on from the menu or start with `--record`.
+
+- Portrait **9:16** window (`Size` sets the width: 180, 270, 360 or 540 pixels).
+- **Background**: Dark, Green screen (chroma key it away), Transparent, or Light.
+- No tray icon and no menu bar, just the toy and its combo counter.
+- **Caption**: `--caption "text"` draws a line at the top in the pixel font. Letters, numbers and basic punctuation.
+- Beat reactions and the streak are on, so the clip has something to show on every hit.
+
+Capture it with whatever you already use (OBS window capture, Game Bar, a screen recorder).
+
+## Privacy
+
+- **No network code at all.** The exe makes no connections and sends nothing anywhere.
+- **Only loudness is used.** It reads the audio your speakers are playing, turns it into eight volume bands and throws the samples away. Nothing is recorded, saved or sent. It never touches your microphone.
+- **One config file**, `%AppData%\Lumio\Groove\config.json`, holding your look, colors, size and window position.
+
+## Why another visualizer?
+
+The popular ones are great but heavy for what they do. Wallpaper-engine style tools and big audio-visualizer suites need a launcher or a paid store, and the lightweight desktop ones are mostly bar graphs from years ago. Groove is the small version: one native exe, a few looks that read well on camera, and a streak counter that makes it feel like a game. It stays out of the way: always on top, never takes focus, transparent where there is nothing to draw.
+
+## Build it yourself
+
+You need [Go](https://go.dev/dl/) 1.22 or newer.
+
+```sh
+git clone https://github.com/botyoiu852/lumio-groove.git
+cd lumio-groove
+go test ./...
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-groove.exe ./cmd/lumio-groove
+```
+
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-groove --gif` regenerates the README images on any OS.
+
+## How it works
+
+- `internal/audio` opens the default render device in WASAPI loopback and hands mono samples to the analyzer.
+- `internal/groove/analyzer.go` runs a 1024-point FFT, folds it into eight bands, auto-gains them, and detects beats (bass energy over its running average) and drops (a quiet stretch followed by a loud return).
+- `internal/groove/model.go` turns that into motion, sparks and the streak. It has no Windows code, which is what the unit tests cover.
+- `internal/groove/render.go` is a small anti-aliased software renderer: circles, rings, polygons and a built-in 5x7 pixel font. Original art drawn in code, no image assets.
+- The window is a layered Win32 window with per-pixel alpha, always on top, via `golang.org/x/sys/windows`. No cgo, no GUI toolkit.
+
+## Known limits
+
+- Windows 10 and 11 only.
+- Beat detection is simple. Music with a clear kick works best. Quiet or beatless audio (talking, ambient) moves the bands but rarely counts a streak.
+- It follows the default output device when it starts. If you switch speakers while it runs, restart it.
+- Not code-signed, so SmartScreen warns the first time.
+- Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames on the built-in demo beat), not by human eyes or ears on a physical PC. The audio capture path in particular has only been compiled, never run against a real sound card. If something feels off, please open an issue with your Windows version.
+- It is always on top. Use **Pause** or quit it for full-screen games.
+
+## License
+
+MIT, see [LICENSE](LICENSE). All art is original, drawn in code by this project.
+
+<p align="center">
+  Made by <b>Lumio</b>: small, useful and fun things for your desktop.<br>
+  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
+  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
+  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
+</p>
