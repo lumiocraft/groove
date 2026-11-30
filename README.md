@@ -92,11 +92,28 @@ For short vertical videos. Turn it on from the menu or start with `--record`.
 
 Capture it with whatever you already use (OBS window capture, Game Bar, a screen recorder).
 
+## Remove it
+
+No installer is needed, and none is used. Two things can exist outside the folder you unzipped:
+
+- **A startup entry**, only if you turned on **Start with Windows** in the menu. It is a per-user value named `LumioGroove` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+- **Your settings file**, `%AppData%\Lumio\Groove\config.json`.
+
+To remove it cleanly:
+
+1. Right-click it (or its tray icon) and untick **Start with Windows**. This deletes the startup entry. Skip this if the option is not ticked.
+2. Right-click and choose **Quit**.
+3. Delete `lumio-groove.exe` and the unzipped folder.
+4. Optional: delete the `%AppData%\Lumio\Groove` folder. This erases your saved look, colors, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
+
+If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `LumioGroove` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
+
 ## Privacy
 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **Only loudness is used.** It reads the audio your speakers are playing, turns it into eight volume bands and throws the samples away. Nothing is recorded, saved or sent. It never touches your microphone.
 - **One config file**, `%AppData%\Lumio\Groove\config.json`, holding your look, colors, size and window position.
+- **One startup entry, only if you ask for it.** Ticking **Start with Windows** adds a `LumioGroove` value for your user under the Windows Run registry key; unticking removes it.
 
 ## Why another visualizer?
 
