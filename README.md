@@ -111,7 +111,7 @@ If you delete the exe while Start with Windows is still ticked, the startup entr
 ## Privacy
 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
-- **Only loudness is used.** It reads the audio your speakers are playing, turns it into eight volume bands and throws the samples away. Nothing is recorded, saved or sent. It never touches your microphone.
+- **It listens to your system audio, on your PC only.** It reads the sound your default speakers are playing (Windows loopback capture of the output, not the microphone), turns it into eight volume bands in memory and throws the samples away. Nothing is recorded, saved or sent. It never touches your microphone.
 - **One config file**, `%AppData%\Lumio\Groove\config.json`, holding your look, colors, size and window position.
 - **One startup entry, only if you ask for it.** Ticking **Start with Windows** adds a `LumioGroove` value for your user under the Windows Run registry key; unticking removes it.
 
