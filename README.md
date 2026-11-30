@@ -29,6 +29,13 @@
 
 ---
 
+
+## Real screenshot
+
+The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+
+<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-groove from the Windows CI runner"></p>
+
 ## What it does
 
 - **Reacts to any sound.** It listens to the default output device (WASAPI loopback), so it follows whatever you hear: Spotify, a browser tab, a game, a call.
