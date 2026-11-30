@@ -5,6 +5,13 @@
 <h1 align="center">Lumio Groove</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-groove/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-groove/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-groove)](https://github.com/lumiocraft/lumio-groove/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-groove)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+</p>
+
+<p align="center">
   A tiny desktop visualizer that dances to whatever your PC is playing.<br>
   Music, a video, a stream, a game. Five looks, seven color themes, a combo counter, and a record mode for clean 9:16 clips.<br>
   One small exe. No installer, no account, no network.
@@ -46,11 +53,13 @@ Colors: **Neon**, **Toxic**, **Crimson**, **Ice**, **Gold**, **Mono**, **Sakura*
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-groove.exe`.
 3. Play something. The toy appears at the bottom right of your screen.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-groove-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
