@@ -91,7 +91,7 @@ The popular ones are great but heavy for what they do. Wallpaper-engine style to
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-groove.git
+git clone https://github.com/lumiocraft/lumio-groove.git
 cd lumio-groove
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-groove.exe ./cmd/lumio-groove

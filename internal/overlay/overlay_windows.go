@@ -19,8 +19,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/botyoiu852/lumio-groove/internal/audio"
-	"github.com/botyoiu852/lumio-groove/internal/groove"
+	"github.com/lumiocraft/lumio-groove/internal/audio"
+	"github.com/lumiocraft/lumio-groove/internal/groove"
 )
 
 var (
@@ -130,7 +130,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioGroove"
-	repoURL    = "https://github.com/botyoiu852/lumio-groove"
+	repoURL    = "https://github.com/lumiocraft/lumio-groove"
 )
 
 var hwndTopmost = ^uintptr(0)
