@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 - 2026-12-01
+
+Restyle. Audio analysis and the beat model are unchanged.
+
+- Removed the glow, the translucent spike and highlight strokes, the drop shadow under Bean and the fading sparks. Everything is solid and hard-edged. Sparks now shrink instead of fading.
+- Colors are now Ember (default), Moss, Crimson, Sand, Gold, Mono and Sakura. The old Neon, Toxic and Ice colors are gone. A saved old color name falls back to Ember.
+- Dark background is warm charcoal. Light background is cream. The green screen option is unchanged on purpose, it is a chroma key.
+- Bean's eyes and mouth are warm dark brown instead of purple-black.
+- README images redrawn with an exact-color GIF palette. The old real-window screenshot is removed because it showed the old look.
+- `--palette` with an unknown name prints a warning and uses Ember.
+
 ## 1.0.0 - 2026-11-30
 
 First release.

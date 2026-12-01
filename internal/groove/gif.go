@@ -7,6 +7,7 @@ import (
 	"image/gif"
 	"image/png"
 	"os"
+	"sort"
 )
 
 // FrameImage renders the model state as an NRGBA image.
@@ -16,17 +17,38 @@ func FrameImage(m *Model, st Style, w, h, ss int) *image.NRGBA {
 	return c.Downsample()
 }
 
-func quantize(img *image.NRGBA) *image.Paletted {
-	pal := make(color.Palette, 0, 256)
-	for r := 0; r < 6; r++ {
-		for g := 0; g < 7; g++ {
-			for b := 0; b < 6; b++ {
-				pal = append(pal, color.RGBA{uint8(r * 51), uint8(g * 42), uint8(b * 51), 255})
-			}
+// buildPalette picks the 255 most used colors across all frames, so the GIF
+// uses only colors the drawing really has and needs no dithering.
+func buildPalette(imgs []*image.NRGBA) color.Palette {
+	count := map[uint32]int{}
+	for _, im := range imgs {
+		for i := 0; i+3 < len(im.Pix); i += 4 {
+			count[uint32(im.Pix[i])<<16|uint32(im.Pix[i+1])<<8|uint32(im.Pix[i+2])]++
 		}
 	}
+	keys := make([]uint32, 0, len(count))
+	for k := range count {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if count[keys[i]] != count[keys[j]] {
+			return count[keys[i]] > count[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 255 {
+		keys = keys[:255]
+	}
+	pal := make(color.Palette, 0, len(keys))
+	for _, k := range keys {
+		pal = append(pal, color.RGBA{uint8(k >> 16), uint8(k >> 8), uint8(k), 255})
+	}
+	return pal
+}
+
+func quantize(img *image.NRGBA, pal color.Palette) *image.Paletted {
 	p := image.NewPaletted(img.Bounds(), pal)
-	draw.FloydSteinberg.Draw(p, p.Bounds(), img, image.Point{})
+	draw.Draw(p, p.Bounds(), img, image.Point{}, draw.Src)
 	return p
 }
 
@@ -34,7 +56,7 @@ func quantize(img *image.NRGBA) *image.Paletted {
 // beat and drop come from Synth, not from real audio.
 func WriteDemoGIF(path string) error {
 	const w, h, fps = 144, 256, 12
-	var frames []*image.Paletted
+	var raw []*image.NRGBA
 	cuts := []struct {
 		look Look
 		pal  int
@@ -55,8 +77,13 @@ func WriteDemoGIF(path string) error {
 			}
 			fr.Drop = f == 29
 			m.Update(1.0/fps, fr)
-			frames = append(frames, quantize(FrameImage(m, st, w, h, 2)))
+			raw = append(raw, FrameImage(m, st, w, h, 2))
 		}
+	}
+	pal := buildPalette(raw)
+	var frames []*image.Paletted
+	for _, r := range raw {
+		frames = append(frames, quantize(r, pal))
 	}
 	fh, err := os.Create(path)
 	if err != nil {

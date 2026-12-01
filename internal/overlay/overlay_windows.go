@@ -263,7 +263,7 @@ func cfgPath() string {
 }
 
 func (a *app) loadConfig() {
-	a.cfg = Config{Look: "aura", Palette: "neon", Bg: "transparent", Size: 270, React: true}
+	a.cfg = Config{Look: "aura", Palette: "ember", Bg: "transparent", Size: 270, React: true}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
 	}

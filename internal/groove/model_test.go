@@ -59,3 +59,38 @@ func TestDrawEveryLookAndPalette(t *testing.T) {
 		}
 	}
 }
+
+func TestNoBannedHues(t *testing.T) {
+	m := NewModel(3)
+	m.Update(0.05, Synth(1))
+	for l := Look(0); l < NumLooks; l++ {
+		for p := range Palettes {
+			c := NewCanvas(90, 160, 1)
+			Draw(c, Style{Look: l, Palette: p, Counter: true, Reaction: true}, m.Pose())
+			img := c.Downsample()
+			for i := 0; i+3 < len(img.Pix); i += 4 {
+				r, g, b := float64(img.Pix[i]), float64(img.Pix[i+1]), float64(img.Pix[i+2])
+				mx, mn := math.Max(r, math.Max(g, b)), math.Min(r, math.Min(g, b))
+				if mx == mn || (mx-mn)/mx < 0.12 || mx/255 < 0.08 {
+					continue
+				}
+				var h float64
+				switch mx {
+				case r:
+					h = math.Mod((g-b)/(mx-mn), 6)
+				case g:
+					h = (b-r)/(mx-mn) + 2
+				default:
+					h = (r-g)/(mx-mn) + 4
+				}
+				h *= 60
+				if h < 0 {
+					h += 360
+				}
+				if h >= 190 && h <= 330 {
+					t.Fatalf("look %d palette %d has hue %.0f", l, p, h)
+				}
+			}
+		}
+	}
+}

@@ -18,7 +18,7 @@ func main() {
 	var (
 		showVersion = flag.Bool("version", false, "print the version and exit")
 		look        = flag.String("look", "", "aura, bars, halo, void or bean")
-		palette     = flag.String("palette", "", "neon, toxic, crimson, ice, gold, mono or sakura")
+		palette     = flag.String("palette", "", "ember, moss, crimson, sand, gold, mono or sakura")
 		record      = flag.Bool("record", false, "record mode: portrait 9:16 window, no tray icon or clutter")
 		bg          = flag.String("bg", "", "background: dark, green, transparent or light")
 		caption     = flag.String("caption", "", "optional caption drawn at the top")
@@ -26,6 +26,18 @@ func main() {
 		makeAssets  = flag.Bool("gif", false, "render the demo GIF and look sheet into assets/ and exit")
 	)
 	flag.Parse()
+	if *palette != "" {
+		known := false
+		for _, p := range groove.Palettes {
+			if p.Key == *palette {
+				known = true
+			}
+		}
+		if !known {
+			fmt.Fprintf(os.Stderr, "lumio-groove: unknown palette %q, using ember (ember, moss, crimson, sand, gold, mono, sakura)\n", *palette)
+			*palette = "ember"
+		}
+	}
 	if *showVersion {
 		fmt.Println("lumio-groove", version)
 		return

@@ -7,19 +7,19 @@ import (
 // Palette is one color theme. Looks and palettes combine freely.
 type Palette struct {
 	Key, Name string
-	A, B, Hi  Color // main glow, second glow, highlight
+	A, B, Hi  Color // main color, second color, highlight
 	Core      Color // dark core fill
 }
 
 // Palettes lists every color theme, in menu order.
 var Palettes = []Palette{
-	{"neon", "Neon", RGB(0xA855F7), RGB(0x22D3EE), RGB(0xF5E9FF), RGB(0x0B0716)},
-	{"toxic", "Toxic", RGB(0x39FF14), RGB(0xB6FF3B), RGB(0xF0FFE0), RGB(0x06100A)},
-	{"crimson", "Crimson", RGB(0xFF1744), RGB(0xFF8A3D), RGB(0xFFE9E3), RGB(0x14060A)},
-	{"ice", "Ice", RGB(0x38BDF8), RGB(0xE0F2FE), RGB(0xFFFFFF), RGB(0x050D18)},
-	{"gold", "Gold", RGB(0xFFB400), RGB(0xFFF1A8), RGB(0xFFFBEA), RGB(0x120D04)},
-	{"mono", "Mono", RGB(0xE5E7EB), RGB(0x6B7280), RGB(0xFFFFFF), RGB(0x050505)},
-	{"sakura", "Sakura", RGB(0xFF7EB6), RGB(0xFFD1E6), RGB(0xFFFFFF), RGB(0x2A1220)},
+	{"ember", "Ember", RGB(0xE8743B), RGB(0xF2B544), RGB(0xF4EFE6), RGB(0x1C1B19)},
+	{"moss", "Moss", RGB(0x8DB255), RGB(0xC7B454), RGB(0xF4EFE6), RGB(0x161A14)},
+	{"crimson", "Crimson", RGB(0xD62839), RGB(0xE8743B), RGB(0xF4EFE6), RGB(0x1C1213)},
+	{"sand", "Sand", RGB(0xD9C9A8), RGB(0xB89B6A), RGB(0xF4EFE6), RGB(0x1C1B19)},
+	{"gold", "Gold", RGB(0xE6A532), RGB(0xFFD166), RGB(0xF4EFE6), RGB(0x1C1B19)},
+	{"mono", "Mono", RGB(0xD8D4CC), RGB(0x8A857C), RGB(0xFFFFFF), RGB(0x121212)},
+	{"sakura", "Sakura", RGB(0xE5788F), RGB(0xF2B0BE), RGB(0xF4EFE6), RGB(0x1F1A1B)},
 }
 
 // Look is one way of drawing the music.
@@ -62,13 +62,6 @@ type Style struct {
 	Reaction bool
 }
 
-func glow(c *Canvas, x, y, r float64, col Color, strength float64) {
-	for i := 6; i >= 1; i-- {
-		f := float64(i) / 6
-		c.Circle(x, y, r*(1+0.55*f), col.WithA(strength*0.07*(1-f*0.6)))
-	}
-}
-
 func bandAt(b [NBands]float64, t float64) float64 {
 	t = math.Mod(math.Abs(t), 1) * float64(NBands-1)
 	i := int(t)
@@ -85,12 +78,11 @@ func Draw(c *Canvas, st Style, p Pose) {
 	w, h := float64(c.W), float64(c.H)
 	switch st.Bg {
 	case BgDark:
-		c.Fill(0, 0, w, h, RGB(0x07060B), func(x, y float64) bool { return true })
-		glow(c, w/2, h*0.44, w*0.3, pal.A, 0.35+p.Flash*0.8)
+		c.Fill(0, 0, w, h, RGB(0x1C1B19), func(x, y float64) bool { return true })
 	case BgGreen:
 		c.Fill(0, 0, w, h, RGB(0x00B140), func(x, y float64) bool { return true })
 	case BgLight:
-		c.Fill(0, 0, w, h, RGB(0xF4F4F6), func(x, y float64) bool { return true })
+		c.Fill(0, 0, w, h, RGB(0xF4EFE6), func(x, y float64) bool { return true })
 	}
 	cx, cy := w/2, h*0.44
 	r := w * 0.26
@@ -120,7 +112,6 @@ func Draw(c *Canvas, st Style, p Pose) {
 }
 
 func drawAura(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
-	glow(c, cx, cy, r, pal.A, 0.8+p.Level)
 	n := 48
 	for i := 0; i < n; i++ {
 		a := float64(i)/float64(n)*math.Pi*2 + p.T*0.25
@@ -128,12 +119,12 @@ func drawAura(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 		l := r * (0.12 + 0.75*lv + 0.25*p.Pulse)
 		x0, y0 := cx+math.Cos(a)*r*1.05, cy+math.Sin(a)*r*1.05
 		x1, y1 := cx+math.Cos(a)*(r*1.05+l), cy+math.Sin(a)*(r*1.05+l)
-		c.Stroke(x0, y0, x1, y1, r*0.05, Mix(pal.A, pal.B, lv).WithA(0.9))
+		c.Stroke(x0, y0, x1, y1, r*0.05, Mix(pal.A, pal.B, lv))
 	}
 	c.Circle(cx, cy, r*1.04, pal.A)
 	c.Circle(cx, cy, r*0.97, pal.Core)
-	c.Ring(cx, cy, r*0.8, r*0.8, r*0.03, pal.B.WithA(0.5+0.5*p.Level))
-	c.Ring(cx, cy, r*0.55, r*0.55, r*0.02, pal.A.WithA(0.7))
+	c.Ring(cx, cy, r*0.8, r*0.8, r*0.03, pal.B)
+	c.Ring(cx, cy, r*0.55, r*0.55, r*0.02, Mix(pal.A, pal.Core, 0.3))
 	c.Circle(cx, cy, r*(0.12+0.3*p.Level+0.15*p.Pulse), Mix(pal.A, pal.Hi, p.Level))
 }
 
@@ -151,15 +142,13 @@ func drawBars(c *Canvas, pal Palette, p Pose, cx, cy, w, r float64) {
 		lv := p.Bands[k%NBands]*0.7 + p.Level*0.3
 		hh := r*0.18 + r*1.5*lv + r*0.4*p.Pulse
 		col := Mix(pal.B, pal.A, float64(k)/float64(n/2))
-		glow(c, x+bw/2, cy, bw*1.2, col, 0.5+lv)
 		c.RoundRect(x, cy-hh, x+bw, cy+hh, bw/2, col)
-		c.RoundRect(x+bw*0.3, cy-hh*0.9, x+bw*0.7, cy+hh*0.9, bw*0.2, pal.Hi.WithA(0.5))
+		c.RoundRect(x+bw*0.3, cy-hh*0.9, x+bw*0.7, cy+hh*0.9, bw*0.2, Mix(col, pal.Hi, 0.5))
 		x += bw + gap
 	}
 }
 
 func drawHalo(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
-	glow(c, cx, cy, r*0.9, pal.A, 0.5+p.Level)
 	n := 72
 	for i := 0; i < n; i++ {
 		a := float64(i)/float64(n)*math.Pi*2 - math.Pi/2
@@ -167,10 +156,10 @@ func drawHalo(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 		l := r * (0.08 + 0.6*lv)
 		col := Mix(pal.A, pal.B, float64(i)/float64(n))
 		c.Stroke(cx+math.Cos(a)*r, cy+math.Sin(a)*r, cx+math.Cos(a)*(r+l), cy+math.Sin(a)*(r+l), r*0.04, col)
-		c.Stroke(cx+math.Cos(a)*r, cy+math.Sin(a)*r, cx+math.Cos(a)*(r-l*0.4), cy+math.Sin(a)*(r-l*0.4), r*0.03, col.WithA(0.45))
+		c.Stroke(cx+math.Cos(a)*r, cy+math.Sin(a)*r, cx+math.Cos(a)*(r-l*0.4), cy+math.Sin(a)*(r-l*0.4), r*0.03, Mix(col, pal.Core, 0.45))
 	}
-	c.Ring(cx, cy, r*0.88, r*0.88, r*0.025, pal.Hi.WithA(0.8))
-	c.Circle(cx, cy, r*(0.35+0.25*p.Pulse+0.15*p.Level), pal.A.WithA(0.9))
+	c.Ring(cx, cy, r*0.88, r*0.88, r*0.025, pal.Hi)
+	c.Circle(cx, cy, r*(0.35+0.25*p.Pulse+0.15*p.Level), pal.A)
 	c.Circle(cx, cy, r*(0.18+0.1*p.Level), pal.Hi)
 }
 
@@ -187,23 +176,21 @@ func drawVoid(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 		c.Poly(pts, col)
 	}
 	split := r * (0.03 + 0.14*p.Pulse)
-	glow(c, cx, cy, r*0.8, pal.A, 0.7+p.Level)
-	shape(r*1.15, -split, pal.A.WithA(0.85))
-	shape(r*1.15, split, pal.B.WithA(0.85))
+	shape(r*1.15, -split, pal.A)
+	shape(r*1.15, split, pal.B)
 	shape(r*1.05, 0, pal.Core)
 	for i := 0; i < NBands; i++ {
 		a := float64(i)/float64(NBands)*math.Pi*2 + rot
 		l := r * (0.1 + 0.55*p.Bands[i])
-		c.Stroke(cx+math.Cos(a)*r*0.2, cy+math.Sin(a)*r*0.2, cx+math.Cos(a)*(r*0.2+l), cy+math.Sin(a)*(r*0.2+l), r*0.05, pal.Hi.WithA(0.9))
+		c.Stroke(cx+math.Cos(a)*r*0.2, cy+math.Sin(a)*r*0.2, cx+math.Cos(a)*(r*0.2+l), cy+math.Sin(a)*(r*0.2+l), r*0.05, pal.Hi)
 	}
 	c.Circle(cx, cy, r*(0.1+0.1*p.Level), pal.Hi)
 }
 
 func drawBean(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 	body := Mix(pal.A, RGB(0xFFFFFF), 0.35)
-	dark := RGB(0x2A1F2E)
+	dark := RGB(0x2A211C)
 	rx, ry := r*0.95*p.StretchX, r*0.95*p.StretchY
-	c.Ellipse(cx, cy+r*1.0, r*0.8, r*0.12, 0, RGB(0x000000).WithA(0.2))
 	for _, s := range []float64{-1, 1} {
 		arm := p.ArmL
 		if s > 0 {
@@ -249,13 +236,13 @@ func drawParticles(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 		s := r * 0.07 * (0.5 + f)
 		switch q.Kind {
 		case 2:
-			c.Poly([]Point{{x, y - s*1.6}, {x + s*0.5, y - s*0.5}, {x + s*1.6, y}, {x + s*0.5, y + s*0.5}, {x, y + s*1.6}, {x - s*0.5, y + s*0.5}, {x - s*1.6, y}, {x - s*0.5, y - s*0.5}}, col.WithA(f))
+			c.Poly([]Point{{x, y - s*1.6}, {x + s*0.5, y - s*0.5}, {x + s*1.6, y}, {x + s*0.5, y + s*0.5}, {x, y + s*1.6}, {x - s*0.5, y + s*0.5}, {x - s*1.6, y}, {x - s*0.5, y - s*0.5}}, col)
 		case 1:
-			c.Circle(x, y, s*0.6, col.WithA(f*0.8))
+			c.Circle(x, y, s*0.6, col)
 		default:
-			c.Circle(x-s*0.4, y, s*0.55, col.WithA(f))
-			c.Circle(x+s*0.4, y, s*0.55, col.WithA(f))
-			c.Poly([]Point{{x - s*0.9, y + s*0.2}, {x + s*0.9, y + s*0.2}, {x, y + s*1.2}}, col.WithA(f))
+			c.Circle(x-s*0.4, y, s*0.55, col)
+			c.Circle(x+s*0.4, y, s*0.55, col)
+			c.Poly([]Point{{x - s*0.9, y + s*0.2}, {x + s*0.9, y + s*0.2}, {x, y + s*1.2}}, col)
 		}
 	}
 }
@@ -263,7 +250,7 @@ func drawParticles(c *Canvas, pal Palette, p Pose, cx, cy, r float64) {
 func drawCounter(c *Canvas, pal Palette, p Pose, w, h float64) {
 	bw := w * 0.72
 	x0, y0 := (w-bw)/2, h*0.84
-	c.RoundRect(x0, y0, x0+bw, y0+h*0.018, h*0.009, pal.Hi.WithA(0.15))
+	c.RoundRect(x0, y0, x0+bw, y0+h*0.018, h*0.009, RGB(0x3A3733))
 	if p.Fill > 0.01 {
 		c.RoundRect(x0, y0, x0+bw*p.Fill, y0+h*0.018, h*0.009, Mix(pal.A, pal.B, p.Fill))
 	}

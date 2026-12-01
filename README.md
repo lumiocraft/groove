@@ -30,11 +30,13 @@
 ---
 
 
-## Real screenshot
+## About the images
 
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+`assets/demo.gif` and `assets/looks.png` are drawn by the app's own renderer (`go run ./cmd/lumio-groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
 
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-groove from the Windows CI runner"></p>
+## Design
+
+Warm charcoal, cream, one accent color per theme, solid fills only. No gradients, glow, blur or fading halos. Default is Ember (orange): warm and lively for something that dances.
 
 ## What it does
 
@@ -44,29 +46,29 @@ The running window itself, not a mock-up: this is the pixel buffer the app hands
 - **Looks good on camera.** Record mode gives you a clean portrait window you can capture as is.
 - **Light on the machine.** Software-drawn, one small window, no GPU requirement.
 
-<p align="center"><img src="assets/looks.png" alt="Aura, Bars, Halo, Void and Bean looks, and the Aura look in all seven color themes" width="760"></p>
+<p align="center"><img src="assets/looks.png" alt="Aura, Bars, Halo, Void and Bean looks, and the Aura look in all seven color themes (Ember shown first)" width="760"></p>
 
 ## Looks and colors
 
 | Look | What it is |
 |---|---|
-| **Aura** | a dark core with a glowing ring of spikes that follow the spectrum (default) |
-| **Bars** | mirrored neon bars, bass in the middle |
+| **Aura** | a dark core with a ring of spikes that follow the spectrum (default) |
+| **Bars** | mirrored bars, bass in the middle |
 | **Halo** | a radial spectrum ring around a pulsing center |
 | **Void** | a sharp spinning star with color-split edges that jitter on the beat |
 | **Bean** | a round little guy for when you want it cute |
 
-Colors: **Neon**, **Toxic**, **Crimson**, **Ice**, **Gold**, **Mono**, **Sakura**. Any look works with any color.
+Colors: **Ember** (default), **Moss**, **Crimson**, **Sand**, **Gold**, **Mono**, **Sakura**. Any look works with any color.
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-groove.exe`.
 3. Play something. The toy appears at the bottom right of your screen.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-groove-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-groove-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
