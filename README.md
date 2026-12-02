@@ -32,7 +32,7 @@
 
 ## About the images
 
-`assets/demo.gif` and `assets/looks.png` are drawn by the app's own renderer (`go run ./cmd/lumio-groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
+`assets/demo.gif`, `assets/looks.png` and `assets/dance.png` are drawn by the app's own renderer (`go run ./cmd/lumio-groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
 
 ## Design
 
@@ -47,6 +47,8 @@ Warm charcoal, cream, one accent color per theme, solid fills only. No gradients
 - **Light on the machine.** Software-drawn, one small window, no GPU requirement.
 
 <p align="center"><img src="assets/looks.png" alt="Aura, Bars, Halo, Void and Bean looks, and the Aura look in all seven color themes (Ember shown first)" width="760"></p>
+
+<p align="center"><img src="assets/dance.png" alt="The Aura look mid-song on a beat streak: combo times nine, with the milestone bar filling" width="288"></p>
 
 ## Looks and colors
 
@@ -154,10 +156,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lum
 ## License
 
 MIT, see [LICENSE](LICENSE). All art is original, drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, useful and fun things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>
