@@ -5,9 +5,9 @@
 <h1 align="center">Lumio Groove</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-groove/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-groove/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-groove/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-groove?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-groove?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/groove/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/groove/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/groove/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/groove?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/groove?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -126,8 +126,8 @@ The popular ones are great but heavy for what they do. Wallpaper-engine style to
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-groove.git
-cd lumio-groove
+git clone https://github.com/lumiocraft/groove.git
+cd groove
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-groove.exe ./cmd/lumio-groove
 ```

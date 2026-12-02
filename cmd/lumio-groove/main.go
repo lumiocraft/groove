@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-groove/internal/groove"
+	"github.com/lumiocraft/groove/internal/groove"
 )
 
 var version = "dev"

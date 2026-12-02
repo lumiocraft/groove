@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-groove
+module github.com/lumiocraft/groove
 
 go 1.22
 
