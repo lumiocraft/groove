@@ -1,4 +1,4 @@
-// Command lumio-groove is a small desktop toy that dances to whatever audio
+// Command groove is a small desktop toy that dances to whatever audio
 // your PC is playing. Pick a look and a palette, or switch to record mode for
 // clean portrait clips.
 package main
@@ -34,12 +34,12 @@ func main() {
 			}
 		}
 		if !known {
-			fmt.Fprintf(os.Stderr, "lumio-groove: unknown palette %q, using ember (ember, moss, crimson, sand, gold, mono, sakura)\n", *palette)
+			fmt.Fprintf(os.Stderr, "groove: unknown palette %q, using ember (ember, moss, crimson, sand, gold, mono, sakura)\n", *palette)
 			*palette = "ember"
 		}
 	}
 	if *showVersion {
-		fmt.Println("lumio-groove", version)
+		fmt.Println("groove", version)
 		return
 	}
 	if *makeAssets {
@@ -64,7 +64,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Look: *look, Palette: *palette, Record: *record, Bg: *bg, Caption: *caption}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-groove:", err)
+		fmt.Fprintln(os.Stderr, "groove:", err)
 		os.Exit(1)
 	}
 }

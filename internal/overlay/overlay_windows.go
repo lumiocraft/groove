@@ -21,6 +21,7 @@ import (
 
 	"github.com/lumiocraft/groove/internal/audio"
 	"github.com/lumiocraft/groove/internal/groove"
+	"github.com/lumiocraft/groove/internal/migrate"
 )
 
 var (
@@ -126,11 +127,12 @@ const (
 	idBgBase   = 60
 	idSizeBase = 80
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioGroove"
-	repoURL    = "https://github.com/lumiocraft/groove"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Groove"
+	oldRunValue = "LumioGroove"
+	repoURL     = "https://github.com/lumiocraft/groove"
 )
 
 var hwndTopmost = ^uintptr(0)
@@ -204,7 +206,7 @@ type Options struct {
 	Record                     bool
 }
 
-// Config lives in %AppData%\Lumio\Groove\config.json.
+// Config lives in %AppData%\Groove\config.json.
 type Config struct {
 	Look    string `json:"look,omitempty"`
 	Palette string `json:"palette,omitempty"`
@@ -259,10 +261,21 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "Groove", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "Groove", "config.json")
 }
 
 func (a *app) loadConfig() {
+	migrateAutorun()
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Look: "aura", Palette: "ember", Bg: "transparent", Size: 270, React: true}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -324,7 +337,7 @@ func Run(version string, opts Options) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioGrooveSingleton`)
+	name := u16(`Local\GrooveSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -416,7 +429,7 @@ func (a *app) init() error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioGrooveWindow")
+	cls := u16("GrooveWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -663,9 +676,11 @@ func (a *app) setAutorun(on bool) {
 	if on {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+			_ = k.DeleteValue(oldRunValue)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -845,4 +860,19 @@ func makeIcon(img *image.NRGBA) uintptr {
 	pDeleteObject.Call(colr)
 	pDeleteObject.Call(mask)
 	return icon
+}
+
+// migrateAutorun copies the startup entry of older versions (the old value
+// name) to the new name once. It never overwrites the new value and leaves
+// the old one in place; switching Start with Windows off or on removes it.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }

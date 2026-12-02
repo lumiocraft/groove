@@ -32,7 +32,7 @@
 
 ## About the images
 
-`assets/demo.gif`, `assets/looks.png` and `assets/dance.png` are drawn by the app's own renderer (`go run ./cmd/lumio-groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
+`assets/demo.gif`, `assets/looks.png` and `assets/dance.png` are drawn by the app's own renderer (`go run ./cmd/groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
 
 ## Design
 
@@ -64,13 +64,13 @@ Colors: **Ember** (default), **Moss**, **Crimson**, **Sand**, **Gold**, **Mono**
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-groove-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-groove.exe`.
+1. Open the [latest release](../../releases/latest) and download `groove-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `groove.exe`.
 3. Play something. The toy appears at the bottom right of your screen.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-groove-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash groove-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
@@ -82,7 +82,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 If no output device can be opened it runs on a built-in demo beat, and the menu says so.
 
-Command line: `lumio-groove.exe --look void --palette crimson --record --bg green --caption "wait for the drop"`.
+Command line: `groove.exe --look void --palette crimson --record --bg green --caption "wait for the drop"`.
 
 ## Record mode
 
@@ -100,24 +100,24 @@ Capture it with whatever you already use (OBS window capture, Game Bar, a screen
 
 No installer is needed, and none is used. Two things can exist outside the folder you unzipped:
 
-- **A startup entry**, only if you turned on **Start with Windows** in the menu. It is a per-user value named `LumioGroove` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
-- **Your settings file**, `%AppData%\Lumio\Groove\config.json`.
+- **A startup entry**, only if you turned on **Start with Windows** in the menu. It is a per-user value named `Groove` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+- **Your settings file**, `%AppData%\Groove\config.json`.
 
 To remove it cleanly:
 
 1. Right-click it (or its tray icon) and untick **Start with Windows**. This deletes the startup entry. Skip this if the option is not ticked.
 2. Right-click and choose **Quit**.
-3. Delete `lumio-groove.exe` and the unzipped folder.
-4. Optional: delete the `%AppData%\Lumio\Groove` folder. This erases your saved look, colors, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
+3. Delete `groove.exe` and the unzipped folder.
+4. Optional: delete the `%AppData%\Groove` folder. This erases your saved look, colors, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
 
-If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `LumioGroove` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
+If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `Groove` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
 
 ## Privacy
 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **It listens to your system audio, on your PC only.** It reads the sound your default speakers are playing (Windows loopback capture of the output, not the microphone), turns it into eight volume bands in memory and throws the samples away. Nothing is recorded, saved or sent. It never touches your microphone.
-- **One config file**, `%AppData%\Lumio\Groove\config.json`, holding your look, colors, size and window position.
-- **One startup entry, only if you ask for it.** Ticking **Start with Windows** adds a `LumioGroove` value for your user under the Windows Run registry key; unticking removes it.
+- **One config file**, `%AppData%\Groove\config.json`, holding your look, colors, size and window position.
+- **One startup entry, only if you ask for it.** Ticking **Start with Windows** adds a `Groove` value for your user under the Windows Run registry key; unticking removes it.
 
 ## Why another visualizer?
 
@@ -131,10 +131,10 @@ You need [Go](https://go.dev/dl/) 1.22 or newer.
 git clone https://github.com/lumiocraft/groove.git
 cd groove
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-groove.exe ./cmd/lumio-groove
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o groove.exe ./cmd/groove
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-groove --gif` regenerates the README images on any OS.
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/groove --gif` regenerates the README images on any OS.
 
 ## How it works
 
@@ -152,6 +152,10 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lum
 - Not code-signed, so SmartScreen warns the first time.
 - Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames on the built-in demo beat), not by human eyes or ears on a physical PC. The audio capture path in particular has only been compiled, never run against a real sound card. If something feels off, please open an issue with your Windows version.
 - It is always on top. Use **Pause** or quit it for full-screen games.
+
+## Upgrading from an older version
+
+Versions before this rename kept their settings in `%AppData%\Lumio\Groove` and a startup entry named `LumioGroove`. Older downloads shipped as `lumio-groove.exe`; it is the same program under its old name. On first start the settings are copied to `%AppData%\Groove` and the startup entry is copied to `Groove`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
 
 ## License
 
