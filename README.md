@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Groove: five looks dancing to a beat, with a combo counter filling up" width="288">
+  <img src="assets/demo.gif" alt="Groove: five looks dancing to a beat, with a combo counter filling up" width="288">
 </p>
 
-<h1 align="center">Lumio Groove</h1>
+<h1 align="center">Groove</h1>
 
 <p align="center">
   <a href="https://github.com/lumiocraft/groove/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/groove/actions/workflows/ci.yml/badge.svg" alt="CI"></a>

@@ -438,7 +438,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Groove"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Groove"))), wsPopup,
 		uintptr(x), uintptr(y), uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -684,7 +684,7 @@ func (a *app) showMenu() {
 		}
 		return mfString
 	}
-	title := "Lumio Groove " + a.version
+	title := "Groove " + a.version
 	if a.demo {
 		title += " (demo: no audio device)"
 	}
@@ -712,7 +712,7 @@ func (a *app) showMenu() {
 	add(menu, chk(a.paused), idPause, "Pause")
 	add(menu, mfSeparator, 0, "")
 	add(menu, chk(a.autorunOn()), idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "Groove on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
@@ -788,7 +788,7 @@ func (a *app) setRecord(on bool) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Groove")
+	tip, _ := windows.UTF16FromString("Groove")
 	copy(nd.Tip[:], tip)
 	return nd
 }
