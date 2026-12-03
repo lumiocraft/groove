@@ -32,7 +32,7 @@
 
 ## About the images
 
-`assets/demo.gif`, `assets/looks.png` and `assets/dance.png` are drawn by the app's own renderer (`go run ./cmd/groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
+`assets/demo.gif`, `assets/looks.png` and `assets/dance.png` are drawn by the app's own renderer (`go run ./cmd/groove --gif`) with fake music (a steady 124 BPM beat and one drop, no real audio). They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done yet.
 
 ## Design
 
@@ -150,7 +150,7 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/gro
 - Beat detection is simple. Music with a clear kick works best. Quiet or beatless audio (talking, ambient) moves the bands but rarely counts a streak.
 - It follows the default output device when it starts. If you switch speakers while it runs, restart it.
 - Not code-signed, so SmartScreen warns the first time.
-- Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames on the built-in demo beat), not by human eyes or ears on a physical PC. The audio capture path in particular has only been compiled, never run against a real sound card. If something feels off, please open an issue with your Windows version.
+- Tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames on the built-in demo beat). It has not yet been tried by hand on a physical PC, and the audio capture path has only been compiled, never run against a real sound card. The audio capture path in particular has only been compiled, never run against a real sound card. If something feels off, please open an issue with your Windows version.
 - It is always on top. Use **Pause** or quit it for full-screen games.
 
 ## Upgrading from an older version
